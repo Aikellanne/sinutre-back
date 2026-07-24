@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+package-lock.json
+
+# SQLite local
+*.db
+*.db-journal
