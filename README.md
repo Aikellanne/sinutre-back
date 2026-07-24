@@ -31,6 +31,10 @@ O frontend do projeto está disponível em:
 Repositório:
 https://github.com/Aikellanne/sinutre-front
 
+## Aplicação em produção
+
+Backend (Railway): https://...
+
 ## Autoria
 
 Projeto acadêmico com implementações e adaptações realizadas por Aikellanne Almeida.
