@@ -1,14 +1,16 @@
-# sinutre-back
+# SiNutre - Backend
 
-Backend do **SiNutre — Sistema de Ingestão de Macronutrientes**.
+Backend da aplicação **SiNutre**, responsável pela autenticação dos usuários, gerenciamento de alimentos, refeições e dados nutricionais. Este projeto foi desenvolvido como Projeto Final da Formação em Desenvolvimento Web Moderno.
 
-Stack: **TypeScript + Express + Prisma + SQLite**.
+## Tecnologias
 
-> Versão didática usada em aula. Por enquanto cobre apenas:
-> - Login via GitHub OAuth
-> - Cadastro de uma refeição
-
-Estrutura mínima: apenas **rotas** e **controllers** (sem testes).
+- Node.js
+- Express
+- TypeScript
+- Prisma ORM
+- SQLite
+- JWT
+- GitHub OAuth
 
 ## Setup
 
@@ -21,3 +23,14 @@ npm run dev
 
 O banco é um único arquivo em `prisma/dev.db` (ignorado pelo git). Para zerar,
 basta apagar o arquivo e rodar `npx prisma migrate dev` de novo.
+
+## Frontend
+
+O frontend do projeto está disponível em:
+
+Repositório:
+https://github.com/Aikellanne/sinutre-front
+
+## Autoria
+
+Projeto acadêmico com implementações e adaptações realizadas por Aikellanne Almeida.
