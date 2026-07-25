@@ -43,7 +43,13 @@ export async function githubCallback(req: Request, res: Response) {
     }),
   });
 
-  const tokenData = (await tokenResponse.json()) as {
+  const rawTokenData = await tokenResponse.text();
+  console.log('Resposta do GitHub OAuth:', {
+    status: tokenResponse.status,
+    body: rawTokenData,
+  });
+
+  let tokenData: {
     access_token?: string;
     token_type?: string;
     scope?: string;
@@ -51,20 +57,24 @@ export async function githubCallback(req: Request, res: Response) {
     error_description?: string;
     error_uri?: string;
   };
-  
-  if (!tokenResponse.ok || !tokenData.access_token) {
-    console.error('Falha na autenticação com o GitHub:', {
-      status: tokenResponse.status,
-      error: tokenData.error,
-      description: tokenData.error_description,
-      errorUri: tokenData.error_uri,
-    });
 
-    return res.status(401).json({     
-      error: 'Falha ao obter access_token do GitHub.',githubError: tokenData.error,
-      description: tokenData.error_description,
+  try {
+    tokenData = JSON.parse(rawTokenData);
+  } catch {
+    return res.status(502).json({
+      error: 'O GitHub retornou uma resposta inválida.',
+      status: tokenResponse.status,
+      githubResponse: rawTokenData,
     });
   }
+
+  if (!tokenResponse.ok || !tokenData.access_token) {
+    return res.status(401).json({
+      error: 'Falha ao obter access_token do GitHub.',
+      status: tokenResponse.status,
+      githubResponse: tokenData,
+    });
+  } 
 
   const userResponse = await fetch(GITHUB_USER_URL, {
     headers: {
