@@ -1,6 +1,6 @@
 # SiNutre - Backend
 
-Backend da aplicação **SiNutre**, responsável pela autenticação dos usuários, gerenciamento de alimentos, refeições e dados nutricionais. Este projeto foi desenvolvido como Projeto Final da Formação em Desenvolvimento Web Moderno.
+O SiNutre é uma aplicação web para acompanhamento nutricional, permitindo registrar refeições, acompanhar consumo calórico, visualizar macronutrientes, calcular IMC e monitorar métricas alimentares. Este projeto foi desenvolvido como Projeto Final do curso de Formação em Desenvolvimento Web Moderno.
 
 ## Tecnologias
 
