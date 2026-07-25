@@ -45,13 +45,25 @@ export async function githubCallback(req: Request, res: Response) {
 
   const tokenData = (await tokenResponse.json()) as {
     access_token?: string;
+    token_type?: string;
+    scope?: string;
     error?: string;
+    error_description?: string;
+    error_uri?: string;
   };
+  
+  if (!tokenResponse.ok || !tokenData.access_token) {
+    console.error('Falha na autenticação com o GitHub:', {
+      status: tokenResponse.status,
+      error: tokenData.error,
+      description: tokenData.error_description,
+      errorUri: tokenData.error_uri,
+    });
 
-  if (!tokenData.access_token) {
-    return res
-      .status(401)
-      .json({ error: 'Falha ao obter access_token do GitHub.' });
+    return res.status(401).json({     
+      error: 'Falha ao obter access_token do GitHub.',githubError: tokenData.error,
+      description: tokenData.error_description,
+    });
   }
 
   const userResponse = await fetch(GITHUB_USER_URL, {
