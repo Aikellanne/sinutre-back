@@ -34,7 +34,7 @@ https://github.com/Aikellanne/sinutre-front
 ## Aplicação em produção
 
 Backend (Railway): 
-https://...
+https://sinutre-back-production-8d77.up.railway.app
 
 ## Autoria
 
