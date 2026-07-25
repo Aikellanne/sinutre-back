@@ -66,14 +66,6 @@ export async function githubCallback(req: Request, res: Response) {
       status: tokenResponse.status,
       githubResponse: rawTokenData,
     });
-  }
-
-  if (!tokenResponse.ok || !tokenData.access_token) {
-    return res.status(401).json({
-      error: 'Falha ao obter access_token do GitHub.',
-      status: tokenResponse.status,
-      githubResponse: tokenData,
-    });
   } 
 
   const userResponse = await fetch(GITHUB_USER_URL, {
